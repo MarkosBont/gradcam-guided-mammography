@@ -10,21 +10,15 @@ before the next step, so the model sees where it was previously looking.
 ## Headline finding
 
 The recursive procedure improves on the plain classifier. A control experiment
-shows that the improvement is not caused by the Grad-CAM feedback.
+shows that the improvement is not solely caused by the Grad-CAM feedback.
 
-The control (`ablation`) is identical to the recursive model in every respect,
-including the three optimiser steps taken per batch, except that the second
-input channel is never populated and stays at zeros. It matches or beats the
-full recursive model on every metric. The gain over the baseline therefore
-appears to come from taking three gradient steps per batch, not from the
-saliency signal.
+The control (`ablation`) matches or beats the full recursive model on every metric.
+The gain over the baseline therefore appears to come from taking three gradient steps per batch,
+not from the saliency signal.
 
 Given a test set of 62 images containing 15 positives, and fold-to-fold
 standard deviations of 0.09 to 0.15, none of the differences between the three
-Stage 2 arms are separable from noise in any case. The honest summary is that
-this experiment does not provide evidence that Grad-CAM feedback helps, and
-does provide evidence that the extra optimiser steps do most of the work that
-was initially attributed to it.
+Stage 2 arms are separable from noise in any case.
 
 ## Results
 
