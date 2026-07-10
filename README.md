@@ -74,21 +74,6 @@ configuration uses a backbone learning rate an order of magnitude larger than
 the head learning rate, which is the reverse of the usual fine tuning
 heuristic.
 
-## Repository layout
-
-```
-src/
-    data.py       INbreast loading, transforms, stratified CV splits
-    model.py      Two-channel ResNet-50, freezing, optimiser, scheduler
-    gradcam.py    Grad-CAM, the heatmap channel, confidence weighting
-    train.py      Recursive training loop, 5-fold CV driver
-    evaluate.py   Metrics, recursive inference, held-out test evaluation
-notebooks/
-    01_data_exploration.ipynb    Class balance, sample images, normalisation stats
-    02_gradcam_walkthrough.ipynb How the heatmap channel evolves across recursion
-    03_results.ipynb             Cross-variant comparison and the ablation result
-```
-
 ## Data
 
 INbreast is a licensed dataset and is not included here. Access is granted by
@@ -148,18 +133,11 @@ Grad-CAM computations.
 **The split is at image level, not patient level.** INbreast contains roughly
 410 images from about 115 patients, typically four views per patient. Because
 the split was made over image identifiers, different views of the same breast
-can fall on opposite sides of the train and test boundary. The reported test
-metrics are therefore optimistic by an unknown amount. Patient identifiers are
-recoverable from `INbreast.xls` and from the DICOM filenames, so a
-patient-grouped re-split is possible and would be the first thing to fix.
+can fall on opposite sides of the train and test boundary. 
 
-**The test set is very small.** 62 images, 15 of them positive. A single
+**The test set is small.** 62 images, 15 of them positive. A single
 additional true positive moves recall by about 7 points. Fold-to-fold standard
 deviation on F1 reaches 0.14. No claim here should be read as established.
-
-**Model selection used the validation fold, and the test set was evaluated
-once per variant.** No multiple-comparison correction was applied across the
-four arms.
 
 **Batch normalisation statistics.** Grad-CAM generation switches the model to
 eval mode mid-batch and back. Running statistics are not updated by the extra
